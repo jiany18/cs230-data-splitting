@@ -72,8 +72,8 @@ def main():
     cb.set_ticks([0, 1, 1.3, 2, 3])
     cb.set_ticklabels(["1", ".1", ".05", ".01", ".001"])
     cb.ax.tick_params(labelsize=6)
-    cb.set_label("p-value (row method has the larger mean |gap| in every cell)", fontsize=6)
-    fig.suptitle("Wilcoxon signed-rank p-values, paired difference in |gap| (two-sided; bold: p < 0.05)",
+    cb.set_label("p-value (row method has the larger mean |error| in every cell)", fontsize=6)
+    fig.suptitle("Wilcoxon signed-rank p-values, paired difference in |error| (two-sided; bold: p < 0.05)",
                  fontsize=7.5)
     c.save(fig, "fig6_pairwise_wilcoxon")
     for name, p, d in (("cases", p36, d36), ("years", p9, d9)):

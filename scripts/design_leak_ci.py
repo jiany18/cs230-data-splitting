@@ -161,7 +161,7 @@ def main():
         [lab for _, lab in snt.MODELS],
         "model (54 inputs)",
     )
-    axes[0].set_ylabel("bias (mean gap), 95% interval")
+    axes[0].set_ylabel("mean error, 95% interval")
     axes[0].set_title("(a) linear + MLP, 36 cases per horizon", fontsize=7.5)
     axes[1].set_title("(b) 9 tests per model", fontsize=7.5)
     hd, lb = axes[1].get_legend_handles_labels()

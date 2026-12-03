@@ -221,5 +221,53 @@ def figure(t):
     c.save(fig, "fig_test_design")
 
 
+def report_figure(t):
+    """Report version at its printed size (half the text width): mean |error| against test months.
+
+    Only multi-period and purged k-fold carry block-count labels; each label has its own offset so none overlap.
+    """
+    t = t[~t.design.isin(["Random rows", "By stock"])].copy()
+    fig, ax = plt.subplots(figsize=(2.67, 1.62))
+    jit = {"Cutoff, gap": 0.80, "Cutoff, no gap": 0.89, "Expanding": 1.0, "Rolling, gap": 1.12,
+           "By half-year": 1.25, "Purged 2q": 1.40, "Multi-period 24m/2": 0.94, "Multi-period 24m/8": 1.06,
+           "Purged 8q": 1.14}
+    short = {"time": "cutoff, expanding, rolling", "multi": "multi-period", "purged": "purged k-fold",
+             "blocked": "by half-year", "leaky": "random months (leaky)"}
+    offset = {"Multi-period 12m/2": (2, 2), "Multi-period 24m/2": (-6, 1), "Multi-period 24m/4": (0, -7.5),
+              "Multi-period 24m/8": (3, 0.5), "Multi-period 36m/6": (2, 2.5), "Multi-period 48m/8": (3, -1),
+              "Purged 2q": (3, -1), "Purged recent 4q": (3, -1), "Purged 8q": (3, -5), "Purged 2q x5": (3, 0),
+              "Purged 2q x10": (-2, 3), "Purged 2q x20": (-4, 3), "Purged 8q x5": (-10, -1.5)}
+    for kind, (color, marker, filled, _) in KIND.items():
+        s = t[(t.kind == kind) & ~t.design.str.endswith("5-draw average")]
+        x = s.months * s.design.map(jit).fillna(1.0)
+        ax.scatter(x, s.mean_abs_gap, marker=marker, s=13 if filled else 17, label=short[kind],
+                   facecolors=color if filled else "none", edgecolors=color, linewidths=0.8, zorder=3)
+        for xi, yi, f, name in zip(x, s.mean_abs_gap, s.folds, s.design):
+            if name in offset:
+                ax.annotate(str(f), (xi, yi), xytext=offset[name], textcoords="offset points", fontsize=5.5,
+                            color=color, va="bottom" if offset[name][1] >= 0 else "top")
+    mp = t[(t.kind == "multi")].sort_values("months").groupby("months").mean_abs_gap.mean()
+    ax.plot(mp.index, mp.values, color="#55A868", lw=0.7, alpha=0.6, zorder=2)
+    ax.axhline(0.055, color="#7f7f7f", lw=0.6, ls="--")
+    ax.text(4.5, 0.0546, "constant guess", fontsize=5.5, color="#555555", ha="left", va="top")
+    ax.set_ylim(0.047, 0.084)
+    ax.set_xscale("log")
+    ax.set_xticks([6, 12, 24, 48, 72])
+    ax.set_xticklabels(["6", "12", "24", "48", "72"], fontsize=6.3)
+    ax.minorticks_off()
+    ax.set_xlim(4.3, 88)
+    ax.tick_params(axis="both", labelsize=6.3, length=2, pad=1.5)
+    ax.set_xlabel("test months in the estimate (log scale)", fontsize=6.3, labelpad=1.5)
+    ax.set_ylabel("mean |error|", fontsize=6.3, labelpad=1.5)
+    ax.legend(fontsize=5.6, frameon=False, loc="upper right", handletextpad=0.2, borderaxespad=0.1,
+              labelspacing=0.25, markerscale=0.9)
+    c.style(ax)
+    fig.tight_layout(pad=0.2)
+    c.save(fig, "fig_test_months")
+
+
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["--report"]:
+        report_figure(pd.read_csv(f"{c.OUT}/test_design.csv"))
+    else:
+        main()

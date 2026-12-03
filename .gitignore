@@ -8,7 +8,7 @@ __pycache__/
 .DS_Store
 
 # Series computed only from Sharadar prices (daily or month-end market and per-stock
-# returns). The licence bars publishing them, so they stay local.
+# returns). The licence bars publishing them, so the public repo leaves them out.
 results/v3/market_inputs*/days_w*.parquet
 results/v3/market_inputs*/market_forecasts.parquet
 results/deployed/portfolio_month_ends.csv

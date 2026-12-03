@@ -31,7 +31,7 @@ def main():
         r = np.corrcoef(g.actual, g.est)[0, 1]
         mag = one.loc[m].mean()
         ax.set_title(NAME(m), color=c.COLOR[m], fontsize=7.5)
-        ax.text(0.03, 0.97, f"r = {r:+.2f}\nmean |gap| {mag:.3f}".replace("-", "\u2212"),
+        ax.text(0.03, 0.97, f"r = {r:+.2f}\nmean |error| {mag:.3f}".replace("-", "\u2212"),
                 transform=ax.transAxes, va="top", fontsize=6.5)
         ax.set_xlim(lim)
         ax.set_ylim(lim)

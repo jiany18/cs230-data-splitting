@@ -7,6 +7,8 @@ from sklearn.svm import LinearSVR
 
 from splitstudy import task
 
+LINEAR_C = 1.0  # Inverse L2 strength of the absolute-error linear model.
+
 LGB_PARAMS = dict(
     objective="binary",
     learning_rate=0.05,
@@ -53,7 +55,7 @@ def fit_predict(model, train, test, features, y, params=None):
         if task.LOSS == "huber":  # epsilon 1.35 SDs is sklearn's default.
             m = HuberRegressor(alpha=params.get("alpha", 1e-4), max_iter=500)
         elif task.LOSS == "l1":  # Absolute error with an L2 penalty.
-            m = LinearSVR(epsilon=0.0, C=1.0, max_iter=5000)
+            m = LinearSVR(epsilon=0.0, C=params.get("C", LINEAR_C), max_iter=5000)
         else:
             m = Ridge(alpha=params.get("alpha", 1.0))
         w = None

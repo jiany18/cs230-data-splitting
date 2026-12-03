@@ -243,6 +243,8 @@ def main() -> None:
     )
     ap.add_argument("--threads", type=int, default=16)
     ap.add_argument("--mlp-params", help='JSON overrides of the MLP settings, e.g. \'{"dropout": 0.4}\'')
+    ap.add_argument("--linear-params", help='JSON overrides of the linear model, e.g. \'{"C": 0.1}\'')
+    ap.add_argument("--tf-params", help='JSON overrides of the sequence models, e.g. \'{"d_model": 64}\'')
     ap.add_argument(
         "--insample",
         action="store_true",
@@ -283,6 +285,10 @@ def main() -> None:
         models.LGB_PARAMS["seed"] = args.seed
     models.LGB_SEEDS = args.lgbm_seeds
     TF_PARAMS["n_seeds"] = args.tf_seeds
+    if args.tf_params:
+        TF_PARAMS.update(json.loads(args.tf_params))
+    if args.linear_params:
+        models.LINEAR_C = json.loads(args.linear_params)["C"]
     PP_PARAMS["n_seeds"] = args.pp_seeds
     paths = PricePaths(args.path_data) if "pricepath" in args.models else None
     models.LGB_PARAMS["num_threads"] = args.threads

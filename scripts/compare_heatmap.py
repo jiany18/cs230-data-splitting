@@ -91,6 +91,45 @@ def main():
     ex.rename("mean_abs_gap_excl_2020_2021_2025").to_csv(f"{c.OUT}/fig1_absgap_excl_regime_years.csv")
     print("excluding 2020/2021/2025:", ex.round(3).to_dict())
     ga.to_csv(f"{c.OUT}/fig1_absgap_by_year.csv")
+    report_figure(est, actual)
+
+
+def report_figure(est, actual):
+    """Report version: gap per method and year plus the floor, with each method's mean |gap| and bias."""
+    g = grid(est)
+    loo, _ = c.floors(actual)
+    floor_gap = (-loo).groupby(level="window").mean()
+    g.loc["floor"] = floor_gap.loc[g.columns].to_numpy()
+    mag = c.one_draw_abs(est).groupby("method").mean()
+    bias = est.groupby(["method"] + c.KEYS).gap.mean().groupby("method").mean()
+    mag["floor"], bias["floor"] = loo.abs().mean(), (-loo).mean()
+    act = actual.groupby("window").mean().loc[g.columns]
+    names = {**c.NAMES, "floor": "Constant guess"}
+    fig, ax = plt.subplots(figsize=(5.5, 1.72))  # printed size: full text width
+    ax.imshow(g.to_numpy(), cmap="RdBu_r", vmin=-0.2, vmax=0.2, aspect="auto")
+    for i in range(g.shape[0]):
+        for j in range(g.shape[1]):
+            v = g.iat[i, j]
+            ax.text(j, i, f"{v:+.2f}".replace("-", "\u2212"), ha="center", va="center", fontsize=6.3,
+                    color="white" if abs(v) > 0.12 else "black")
+        for x, v, f in ((9.55, mag[g.index[i]], "{:.3f}"), (10.55, bias[g.index[i]], "{:+.3f}")):
+            bold = g.index[i] == "multi_period_gap"
+            ax.text(x, i, f.format(v).replace("-", "\u2212"), ha="center", va="center", fontsize=6.6,
+                    fontweight="bold" if bold else "normal")
+    ax.axhline(len(g) - 1.5, color="0.3", lw=0.6)
+    ax.set_xlim(-0.5, 11.0)
+    ax.set_yticks(range(len(g)))
+    ax.set_yticklabels([names[m] for m in g.index], fontsize=6.5)
+    ax.set_xticks(list(range(g.shape[1])) + [9.55, 10.55])
+    ax.set_xticklabels([f"{w}\n{a:+.3f}".replace("-", "\u2212") for w, a in zip(g.columns, act)]
+                       + ["Mean\n|error|", "Mean\nerror"], fontsize=6.3)
+    ax.set_xlabel("test year (second line: actual IC)", fontsize=6.5, labelpad=1.5)
+    ax.tick_params(length=0, pad=1.5)
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    fig.tight_layout(pad=0.2)
+    c.save(fig, "fig_report_heatmap")
+    print("report figure: mean |gap|", mag.round(3).to_dict(), "bias", bias.round(3).to_dict())
 
 
 if __name__ == "__main__":
