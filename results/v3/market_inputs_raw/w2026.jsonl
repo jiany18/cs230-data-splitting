@@ -1,0 +1,8 @@
+{"window": 2026, "kind": "market", "name": "market model (SPY since 1999, mapped)", "oos_r2": -0.0999, "corr": -0.2352, "sign_acc": 0.7339, "share_up": 0.7339, "fc_lo": 0.002, "fc_hi": 0.0517, "n_days": 109}
+{"window": 2026, "kind": "market", "name": "market model (2014+, 10 numbers)", "oos_r2": 0.122, "corr": 0.6391, "sign_acc": 0.6972, "share_up": 0.7339, "fc_lo": -0.0034, "fc_hi": 0.0719, "n_days": 109}
+{"window": 2026, "kind": "market", "name": "SPY forecast vs SPY", "oos_r2": 0.1851, "corr": -0.0274, "sign_acc": 0.9725, "share_up": 0.9725, "fc_lo": 0.0155, "fc_hi": 0.0555, "n_days": 109}
+{"window": 2026, "kind": "stock", "model": "none", "variant": "constant +0.0193", "mae": 0.1757, "dir_acc": 0.5674, "day_corr": null, "day_mae": 0.06011, "day_lo": 0.0193, "day_hi": 0.0193}
+{"window": 2026, "kind": "stock", "model": "logreg", "variant": "raw", "n_inputs": 27, "seconds": 398.8, "mae": 0.175, "dir_acc": 0.5697, "day_corr": 0.5106, "day_mae": 0.0604, "day_lo": 0.008, "day_hi": 0.0258, "ic": 0.06953}
+{"window": 2026, "kind": "stock", "model": "logreg", "variant": "ranks", "n_inputs": 27, "seconds": 63.4, "mae": 0.17544, "dir_acc": 0.5689, "day_corr": -0.3035, "day_mae": 0.06118, "day_lo": 0.0161, "day_hi": 0.0161, "ic": 0.04093}
+{"window": 2026, "kind": "stock", "model": "mlp", "variant": "raw", "n_inputs": 27, "seconds": 19.5, "mae": 0.17483, "dir_acc": 0.5687, "day_corr": 0.5001, "day_mae": 0.06062, "day_lo": 0.0068, "day_hi": 0.0233, "ic": 0.05745}
+{"window": 2026, "kind": "stock", "model": "mlp", "variant": "ranks", "n_inputs": 27, "seconds": 30.4, "mae": 0.1745, "dir_acc": 0.5766, "day_corr": 0.6747, "day_mae": 0.06014, "day_lo": 0.0166, "day_hi": 0.0199, "ic": 0.05022}

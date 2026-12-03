@@ -1,0 +1,11 @@
+multi_period_gap   r=-0.19 mean|gap|=0.055 SD(est)=0.024 SD(actual)=0.063
+random_rows        r=-0.04 mean|gap|=0.060 SD(est)=0.016 SD(actual)=0.063
+by_stock           r=-0.23 mean|gap|=0.061 SD(est)=0.013 SD(actual)=0.063
+random_months      r=+0.12 mean|gap|=0.062 SD(est)=0.017 SD(actual)=0.063
+rolling_no_gap     r=+0.04 mean|gap|=0.068 SD(est)=0.075 SD(actual)=0.063
+rolling_gap        r=+0.00 mean|gap|=0.070 SD(est)=0.076 SD(actual)=0.063
+cutoff_no_gap      r=-0.02 mean|gap|=0.078 SD(est)=0.083 SD(actual)=0.063
+purged_kfold       r=-0.33 mean|gap|=0.079 SD(est)=0.031 SD(actual)=0.063
+cutoff_gap         r=+0.00 mean|gap|=0.079 SD(est)=0.082 SD(actual)=0.063
+expanding          r=+0.01 mean|gap|=0.080 SD(est)=0.086 SD(actual)=0.063
+by_half_year       r=-0.31 mean|gap|=0.081 SD(est)=0.025 SD(actual)=0.063

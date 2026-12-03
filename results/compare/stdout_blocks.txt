@@ -1,0 +1,18 @@
+                                        interval  coverage  covered  mean_width  median_width  actual_above  actual_below  years_all_4_covered
+key                                                                                                                                           
+mp_se      Multi-period: mean ± 2 SE of 4 blocks     0.694       25       0.133         0.143             2             9                    5
+mp_mm          Multi-period: min–max of 4 blocks     0.722       26       0.148         0.156             2             8                    6
+mp_t          Multi-period: t(3) 95% (± 3.18 SE)     0.778       28       0.212         0.228             0             8                    7
+mp_pred  Multi-period: predictive (± 2 SD √0.75)     0.778       28       0.231         0.248             0             8                    7
+cg               Cutoff, gap: ± 2 SE of 6 months     0.583       21       0.169         0.159             8             7                    4
+rr_se             Random rows: ± 2 SE of 5 draws     0.167        6       0.017         0.016             4            26                    0
+rr_mm            Random rows: min–max of 5 draws     0.222        8       0.023         0.023             3            25                    0
+mp_se covered per year: {2018: 4, 2019: 4, 2020: 0, 2021: 2, 2022: 4, 2023: 3, 2024: 4, 2025: 0, 2026: 4}
+mp_mm covered per year: {2018: 4, 2019: 4, 2020: 0, 2021: 2, 2022: 4, 2023: 4, 2024: 4, 2025: 0, 2026: 4}
+cg covered per year: {2018: 4, 2019: 4, 2020: 0, 2021: 0, 2022: 3, 2023: 4, 2024: 4, 2025: 2, 2026: 0}
+rr_se covered per year: {2018: 0, 2019: 1, 2020: 0, 2021: 2, 2022: 1, 2023: 1, 2024: 1, 2025: 0, 2026: 0}
+cases with 25 test dates: 8 [[2021, 'k8', 'logreg', '6-6-6-7'], [2021, 'k8', 'mlp', '6-6-6-7'], [2021, 'none', 'logreg', '6-6-6-7'], [2021, 'none', 'mlp', '6-6-6-7'], [2022, 'k8', 'logreg', '6-6-6-7'], [2022, 'k8', 'mlp', '6-6-6-7'], [2022, 'none', 'logreg', '6-6-6-7'], [2022, 'none', 'mlp', '6-6-6-7']]
+max |mean of blocks - reported estimate|: 0.00556
+block SD across cases: mean 0.0666 median 0.0717
+RMS of (actual - mp): 0.0722  mean SE: 0.0333  mean block SD: 0.0666
+z = (actual - mp)/SE: median |z| 1.05  share |z|<2 0.694

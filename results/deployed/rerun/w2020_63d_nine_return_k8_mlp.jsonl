@@ -1,0 +1,1 @@
+{"window": "2020", "horizon": "63d", "model": "mlp_s5_l1_newsk8", "method": "actual", "ic_beyond": 0.02489, "target": "return", "ic_per_date": -0.10314, "mae": 0.21176, "mae_per_date": 0.21176, "pred_sd": 0.00984, "n_dates": 251, "n_test": 502000, "n_train": 115997, "n_dev": 16000, "n_folds": 1, "seconds": 18.0}

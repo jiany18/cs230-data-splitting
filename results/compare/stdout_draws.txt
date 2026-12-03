@@ -1,0 +1,7 @@
+               median_draw_sd  mean_draw_sd  rms_draw_sd  q90_draw_sd  max_draw_sd    bias  sd_case_gap  share_cases_draw_range_crosses_actual  abs_bias_over_rms_draw_sd
+method                                                                                                                                                                   
+random_rows            0.0092        0.0095       0.0099       0.0140       0.0153  0.0559       0.0661                                 0.2222                     5.6452
+by_stock               0.0143        0.0164       0.0176       0.0274       0.0337  0.0510       0.0674                                 0.3056                     2.8910
+random_months          0.0382        0.0375       0.0396       0.0541       0.0586  0.0357       0.0637                                 0.6944                     0.9022
+purged_kfold           0.0660        0.0635       0.0658       0.0790       0.1036  0.0080       0.0790                                 0.6389                     0.1213
+by_half_year           0.0868        0.0793       0.0858       0.1170       0.1258  0.0123       0.0751                                 0.7778                     0.1435

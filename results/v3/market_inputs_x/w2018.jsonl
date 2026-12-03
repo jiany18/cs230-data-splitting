@@ -1,0 +1,5 @@
+{"window": 2018, "kind": "market", "name": "market model (SPY since 1999, mapped)", "oos_r2": -0.6244, "corr": -0.6891, "sign_acc": 0.1394, "share_up": 0.6414, "fc_lo": -0.0692, "fc_hi": 0.0459, "n_days": 251}
+{"window": 2018, "kind": "market", "name": "market model (2014+, 10 numbers)", "oos_r2": -1.7521, "corr": 0.6818, "sign_acc": 0.6414, "share_up": 0.6414, "fc_lo": 0.085, "fc_hi": 0.3164, "n_days": 251}
+{"window": 2018, "kind": "market", "name": "SPY forecast vs SPY", "oos_r2": -0.6294, "corr": -0.6983, "sign_acc": 0.1793, "share_up": 0.6932, "fc_lo": -0.0448, "fc_hi": 0.049, "n_days": 251}
+{"window": 2018, "kind": "stock", "model": "none", "variant": "constant +0.0248", "mae": 0.13114, "dir_acc": 0.5481, "day_corr": null, "day_mae": 0.06824, "day_lo": 0.0248, "day_hi": 0.0248}
+{"window": 2018, "kind": "stock", "model": "logreg", "variant": "ranks_mkt_x", "n_inputs": 307, "seconds": 127.6, "mae": 0.16626, "dir_acc": 0.5161, "day_corr": 0.6561, "day_mae": 0.10316, "day_lo": 0.0471, "day_hi": 0.2405, "ic": -0.03797}

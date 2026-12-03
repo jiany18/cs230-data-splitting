@@ -1,0 +1,1 @@
+{"window": "2025", "horizon": "63d", "model": "logreg_l1", "method": "actual", "ic_beyond": -0.02318, "target": "return", "ic_per_date": -0.03123, "mae": 0.17032, "mae_per_date": 0.17032, "pred_sd": 0.01604, "n_dates": 250, "n_test": 500000, "n_train": 259997, "n_dev": 0, "n_folds": 1, "seconds": 16.0}

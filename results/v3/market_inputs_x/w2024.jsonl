@@ -1,0 +1,5 @@
+{"window": 2024, "kind": "market", "name": "market model (SPY since 1999, mapped)", "oos_r2": 0.0299, "corr": 0.0595, "sign_acc": 0.548, "share_up": 0.592, "fc_lo": -0.003, "fc_hi": 0.0737, "n_days": 250}
+{"window": 2024, "kind": "market", "name": "market model (2014+, 10 numbers)", "oos_r2": -0.131, "corr": 0.1454, "sign_acc": 0.492, "share_up": 0.592, "fc_lo": -0.0581, "fc_hi": 0.0831, "n_days": 250}
+{"window": 2024, "kind": "market", "name": "SPY forecast vs SPY", "oos_r2": 0.0342, "corr": 0.1734, "sign_acc": 0.744, "share_up": 0.744, "fc_lo": 0.0107, "fc_hi": 0.0709, "n_days": 250}
+{"window": 2024, "kind": "stock", "model": "none", "variant": "constant +0.0192", "mae": 0.14948, "dir_acc": 0.5076, "day_corr": null, "day_mae": 0.06084, "day_lo": 0.0192, "day_hi": 0.0192}
+{"window": 2024, "kind": "stock", "model": "logreg", "variant": "ranks_mkt_x", "n_inputs": 307, "seconds": 438.7, "mae": 0.15156, "dir_acc": 0.4897, "day_corr": -0.354, "day_mae": 0.07539, "day_lo": -0.0476, "day_hi": 0.021, "ic": 0.0952}

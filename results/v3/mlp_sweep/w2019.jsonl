@@ -1,0 +1,8 @@
+{"window": 2019, "config": "64-32 (current)", "ic": 0.08372, "ic_beyond": -0.00886, "seconds": 17.1}
+{"window": 2019, "config": "32-16-8", "ic": 0.07141, "ic_beyond": -6e-05, "seconds": 14.6}
+{"window": 2019, "config": "128-64", "ic": 0.07195, "ic_beyond": 0.01705, "seconds": 25.7}
+{"window": 2019, "config": "256-128-64", "ic": 0.08996, "ic_beyond": 0.02402, "seconds": 48.0}
+{"window": 2019, "config": "64-32 + batch norm", "ic": 0.0791, "ic_beyond": 0.02864, "seconds": 41.9}
+{"window": 2019, "config": "256-128-64 + batch norm", "ic": 0.08518, "ic_beyond": 0.02106, "seconds": 96.7}
+{"window": 2019, "config": "512-256-128-64 + batch norm", "ic": 0.08367, "ic_beyond": 0.02803, "seconds": 147.3}
+{"window": 2019, "config": "20-7-5 (Course 1 example)", "ic": 0.06511, "ic_beyond": -0.00965, "seconds": 8.6}

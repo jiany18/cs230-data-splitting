@@ -1,0 +1,1 @@
+{"window": "2026", "horizon": "63d", "model": "mlp_s5_l1", "method": "actual", "ic_beyond": 0.0307, "target": "return", "ic_per_date": 0.04983, "mae": 0.17461, "mae_per_date": 0.17461, "pred_sd": 0.02207, "n_dates": 109, "n_test": 218000, "n_train": 259997, "n_dev": 16000, "n_folds": 1, "seconds": 36.2}

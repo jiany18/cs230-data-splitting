@@ -1,0 +1,15 @@
+                  wins_per_36  ...  worst_per_36
+method                         ...              
+multi_period_gap          3.4  ...           0.4
+random_rows               4.8  ...           2.4
+by_stock                  2.6  ...           2.6
+random_months             2.0  ...           3.0
+rolling_no_gap            3.6  ...           3.6
+rolling_gap               5.4  ...           0.8
+cutoff_no_gap             1.0  ...           2.2
+purged_kfold              3.8  ...           9.2
+cutoff_gap                2.0  ...           2.0
+expanding                 2.6  ...           2.2
+by_half_year              4.8  ...           7.6
+
+[11 rows x 7 columns]

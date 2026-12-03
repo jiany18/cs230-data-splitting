@@ -1,0 +1,15 @@
+# Sharadar data is licensed for personal use only; never commit it.
+data/
+.env
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+
+# Series computed only from Sharadar prices (daily or month-end market and per-stock
+# returns). The licence bars publishing them, so they stay local.
+results/v3/market_inputs*/days_w*.parquet
+results/v3/market_inputs*/market_forecasts.parquet
+results/deployed/portfolio_month_ends.csv
+results/why_ic.txt

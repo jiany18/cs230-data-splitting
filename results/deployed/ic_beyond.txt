@@ -1,0 +1,40 @@
+combo   k8_logreg   k8_mlp  none_logreg  none_mlp
+window                                           
+2018     -0.00316 -0.00489     -0.02106  -0.00966
+2019      0.03312  0.01877      0.02650   0.01252
+2020      0.03401  0.02489      0.03797   0.01433
+2021     -0.00016  0.03442     -0.01421   0.01443
+2022      0.02583  0.01606      0.02461   0.02013
+2023      0.03786  0.03387      0.03833   0.03105
+2024      0.02570  0.00311      0.01476  -0.00987
+2025     -0.02901 -0.02372     -0.02395  -0.03657
+2026      0.03085  0.04224      0.03028   0.03070
+            ic  ic_beyond   style
+window                           
+2018    0.0355    -0.0097  0.0452
+2019    0.0871     0.0227  0.0644
+2020   -0.0986     0.0278 -0.1264
+2021    0.0999     0.0086  0.0913
+2022    0.0824     0.0217  0.0607
+2023    0.0661     0.0353  0.0308
+2024    0.0660     0.0084  0.0576
+2025   -0.0426    -0.0283 -0.0143
+2026    0.0470     0.0335  0.0134
+SD across years per combo:
+                  ic  ic_beyond   style
+combo                                 
+k8_logreg    0.0592     0.0228  0.0577
+k8_mlp       0.0719     0.0213  0.0673
+none_logreg  0.0621     0.0254  0.0665
+none_mlp     0.0742     0.0221  0.0687
+mean per combo:
+                  ic  ic_beyond   style
+combo                                 
+k8_logreg    0.0382     0.0172  0.0210
+k8_mlp       0.0395     0.0161  0.0234
+none_logreg  0.0364     0.0126  0.0239
+none_mlp     0.0382     0.0075  0.0307
+SD across years of 4-combo mean: {'ic': 0.0662, 'ic_beyond': 0.0211, 'style': 0.0646}
+share of across-year IC variance from style part (var(style)+cov)/var(ic): 0.925
+corr(ic, style) across 36 cases: 0.939  corr(ic, ic_beyond): 0.253
+years with ic_beyond > 0 per combo: {'k8_logreg': 6, 'k8_mlp': 7, 'none_logreg': 6, 'none_mlp': 6}

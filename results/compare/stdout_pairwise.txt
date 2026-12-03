@@ -1,0 +1,19 @@
+cases pairs p<0.05: 11 of 55
+   ('cutoff_no_gap', 'rolling_no_gap', np.float64(0.0393), np.float64(0.0105))
+   ('purged_kfold', 'multi_period_gap', np.float64(0.0), np.float64(0.0238))
+   ('purged_kfold', 'random_rows', np.float64(0.0057), np.float64(0.0184))
+   ('purged_kfold', 'by_stock', np.float64(0.0028), np.float64(0.0181))
+   ('purged_kfold', 'random_months', np.float64(0.0007), np.float64(0.017))
+   ('cutoff_gap', 'rolling_no_gap', np.float64(0.0295), np.float64(0.0112))
+   ('expanding', 'rolling_no_gap', np.float64(0.0442), np.float64(0.0124))
+   ('by_half_year', 'multi_period_gap', np.float64(0.0), np.float64(0.0256))
+   ('by_half_year', 'random_rows', np.float64(0.0037), np.float64(0.0203))
+   ('by_half_year', 'by_stock', np.float64(0.0022), np.float64(0.0199))
+   ('by_half_year', 'random_months', np.float64(0.0), np.float64(0.0188))
+years pairs p<0.05: 3 of 55
+   ('purged_kfold', 'multi_period_gap', np.float64(0.0195), np.float64(0.0238))
+   ('by_half_year', 'multi_period_gap', np.float64(0.0391), np.float64(0.0256))
+   ('by_half_year', 'random_months', np.float64(0.0273), np.float64(0.0188))
+multi vs others (years): {'multi_period_gap': nan, 'random_rows': 0.734, 'by_stock': 0.57, 'random_months': 0.25, 'rolling_no_gap': 1.0, 'rolling_gap': 0.82, 'cutoff_no_gap': 0.496, 'purged_kfold': 0.02, 'cutoff_gap': 0.25, 'expanding': 0.496, 'by_half_year': 0.039}
+multi vs others (cases): {'multi_period_gap': nan, 'random_rows': 0.239, 'by_stock': 0.307, 'random_months': 0.054, 'rolling_no_gap': 0.795, 'rolling_gap': 0.414, 'cutoff_no_gap': 0.166, 'purged_kfold': 0.0, 'cutoff_gap': 0.056, 'expanding': 0.112, 'by_half_year': 0.0}
+multi closer in (of 36): {'random_rows': 24, 'by_stock': 21, 'random_months': 24, 'rolling_no_gap': 15, 'rolling_gap': 18, 'cutoff_no_gap': 20, 'purged_kfold': 30, 'cutoff_gap': 22, 'expanding': 21, 'by_half_year': 30}

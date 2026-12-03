@@ -1,0 +1,6 @@
+{
+  "horizon": "63d",
+  "shuffled_labels_auc": 0.5002,
+  "leakage_canary_auc": 0.9548,
+  "mlp_small_batch_train_auc": 1.0
+}
