@@ -1,4 +1,4 @@
-# Comparing Data-Splitting Methods for Better Stock Up/Down Prediction
+# Comparing Data-Splitting Methods for Stock Return Prediction
 
 CS230 (Fall 2026) final project. Each trading day, models predict the next
 63-trading-day return of the 2,000 largest US stocks and are scored by the IC:
@@ -6,8 +6,9 @@ the Spearman rank correlation between predicted and real returns within a day,
 averaged over days. The question is which train/dev/test split method's test
 score best predicts real future performance. For each of 11 split methods, the
 study compares the IC a model scores on that method's own test set with the IC
-of the deployed model (trained on all earlier data) over the following year,
-for nine yearly tests from March 2018 to 2026, with linear regression, an MLP,
+of the deployed model (retrained on all earlier data; the networks hold out its
+last year for early stopping) over the following year, for nine test years from
+March 2018 to 2026, with linear regression, an MLP,
 an LSTM, a CNN and a Transformer.
 
 ## Setup
@@ -26,6 +27,10 @@ without it appearing on screen or in shell history, run this and paste the key:
 ```
 
 ## Data
+
+The Sharadar data is licensed for personal use, so this repository holds none of
+it, nor any series computed only from it: download your own copy with a key. The
+results here are model scores (ICs and errors), not market data.
 
 ```
 .venv/bin/python scripts/download_sharadar.py              # all tables, full history
