@@ -114,7 +114,7 @@ def main():
             ("dev", "dev"),
             ("test", "test (the estimate)"),
             ("unused", "gap / purge (unused)"),
-            ("final", "final test (the real future)"),
+            ("final", "final test"),
         ]
     ]
     ax.legend(

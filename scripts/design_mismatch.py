@@ -16,7 +16,7 @@ from design_common import plt  # noqa: E402
 SERIES = [
     ("train", "training rows", "#9a9a9a", "s"),
     ("train_dev", "held-out rows, same period (train-dev)", "#4C72B0", "o"),
-    ("real", "real future (final test)", "k", "D"),
+    ("real", "actual (final test)", "k", "D"),
 ]
 
 
@@ -42,7 +42,7 @@ def main():
             color="#C44E52",
             alpha=0.15,
             lw=0,
-            label="data mismatch (train-dev - real)",
+            label="data mismatch (train-dev \u2212 actual)",
         )
         for col, lab, color, marker in SERIES:
             ax.plot(

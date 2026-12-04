@@ -106,27 +106,31 @@ def report_figure(est, actual):
     act = actual.groupby("window").mean().loc[g.columns]
     names = {**c.NAMES, "floor": "Constant guess"}
     fig, ax = plt.subplots(figsize=(5.5, 1.72))  # printed size: full text width
-    ax.imshow(g.to_numpy(), cmap="RdBu_r", vmin=-0.2, vmax=0.2, aspect="auto")
+    im = ax.imshow(g.to_numpy(), cmap="RdBu_r", vmin=-0.2, vmax=0.2, aspect="auto")
     for i in range(g.shape[0]):
         for j in range(g.shape[1]):
             v = g.iat[i, j]
-            ax.text(j, i, f"{v:+.2f}".replace("-", "\u2212"), ha="center", va="center", fontsize=6.3,
+            ax.text(j, i, f"{v:+.2f}".replace("-", "\u2212"), ha="center", va="center", fontsize=7,
                     color="white" if abs(v) > 0.12 else "black")
         for x, v, f in ((9.55, mag[g.index[i]], "{:.3f}"), (10.55, bias[g.index[i]], "{:+.3f}")):
             bold = g.index[i] == "multi_period_gap"
-            ax.text(x, i, f.format(v).replace("-", "\u2212"), ha="center", va="center", fontsize=6.6,
+            ax.text(x, i, f.format(v).replace("-", "\u2212"), ha="center", va="center", fontsize=7,
                     fontweight="bold" if bold else "normal")
-    ax.axhline(len(g) - 1.5, color="0.3", lw=0.6)
+    ax.axhline(len(g) - 1.5, color="0.3", lw=0.6, zorder=3)
     ax.set_xlim(-0.5, 11.0)
     ax.set_yticks(range(len(g)))
-    ax.set_yticklabels([names[m] for m in g.index], fontsize=6.5)
+    ax.set_yticklabels([names[m] for m in g.index], fontsize=7)
     ax.set_xticks(list(range(g.shape[1])) + [9.55, 10.55])
     ax.set_xticklabels([f"{w}\n{a:+.3f}".replace("-", "\u2212") for w, a in zip(g.columns, act)]
-                       + ["Mean\n|error|", "Mean\nerror"], fontsize=6.3)
-    ax.set_xlabel("test year (second line: actual IC)", fontsize=6.5, labelpad=1.5)
+                       + ["Mean\n|error|", "Mean\nerror"], fontsize=7)
+    ax.set_xlabel("test year (second line: actual IC)", fontsize=7, labelpad=1.5)
     ax.tick_params(length=0, pad=1.5)
     for sp in ax.spines.values():
         sp.set_visible(False)
+    cb = fig.colorbar(im, ax=ax, fraction=0.018, pad=0.008, aspect=22, ticks=[-0.2, -0.1, 0, 0.1, 0.2])
+    cb.ax.set_yticklabels(["\u22120.2", "\u22120.1", "0", "+0.1", "+0.2"])
+    cb.ax.tick_params(labelsize=6.5, length=1.5, pad=1)
+    cb.outline.set_linewidth(0.4)
     fig.tight_layout(pad=0.2)
     c.save(fig, "fig_report_heatmap")
     print("report figure: mean |gap|", mag.round(3).to_dict(), "bias", bias.round(3).to_dict())
